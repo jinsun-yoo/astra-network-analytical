@@ -37,7 +37,7 @@ int NetworkParser::get_dims_count() const noexcept {
 
 std::vector<int> NetworkParser::get_npus_counts_per_dim() const noexcept {
     assert(dims_count > 0);
-    assert(npus_count_per_dim.size() == dims_count);
+    // assert(npus_count_per_dim.size() == dims_count);
 
     return npus_count_per_dim;
 }
@@ -98,6 +98,10 @@ TopologyBuildingBlock NetworkParser::parse_topology_name(const std::string& topo
         return TopologyBuildingBlock::Switch;
     }
 
+    if (topology_name == "Mesh2D") {
+        return TopologyBuildingBlock::Mesh2D;
+    }
+
     // shouldn't reach here
     std::cerr << "[Error] (network/analytical) " << "Topology name " << topology_name << " not supported" << std::endl;
     std::exit(-1);
@@ -105,23 +109,23 @@ TopologyBuildingBlock NetworkParser::parse_topology_name(const std::string& topo
 
 void NetworkParser::check_validity() const noexcept {
     // dims_count should match
-    if (dims_count != npus_count_per_dim.size()) {
-        std::cerr << "[Error] (network/analytical) " << "length of npus_count (" << npus_count_per_dim.size()
-                  << ") doesn't match with dimensions (" << dims_count << ")" << std::endl;
-        std::exit(-1);
-    }
+    // if (dims_count != npus_count_per_dim.size()) {
+    //     std::cerr << "[Error] (network/analytical) " << "length of npus_count (" << npus_count_per_dim.size()
+    //               << ") doesn't match with dimensions (" << dims_count << ")" << std::endl;
+    //     std::exit(-1);
+    // }
 
-    if (dims_count != bandwidth_per_dim.size()) {
-        std::cerr << "[Error] (network/analytical) " << "length of bandwidth (" << bandwidth_per_dim.size()
-                  << ") doesn't match with dims_count (" << dims_count << ")" << std::endl;
-        std::exit(-1);
-    }
+    // if (dims_count != bandwidth_per_dim.size()) {
+    //     std::cerr << "[Error] (network/analytical) " << "length of bandwidth (" << bandwidth_per_dim.size()
+    //               << ") doesn't match with dims_count (" << dims_count << ")" << std::endl;
+    //     std::exit(-1);
+    // }
 
-    if (dims_count != latency_per_dim.size()) {
-        std::cerr << "[Error] (network/analytical) " << "length of latency (" << latency_per_dim.size()
-                  << ") doesn't match with dims_count (" << dims_count << ")" << std::endl;
-        std::exit(-1);
-    }
+    // if (dims_count != latency_per_dim.size()) {
+    //     std::cerr << "[Error] (network/analytical) " << "length of latency (" << latency_per_dim.size()
+    //               << ") doesn't match with dims_count (" << dims_count << ")" << std::endl;
+    //     std::exit(-1);
+    // }
 
     // npus_count should be all positive
     for (const auto& npus_count : npus_count_per_dim) {

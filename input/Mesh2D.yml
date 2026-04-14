@@ -1,0 +1,4 @@
+topology: [ Mesh2D ]
+npus_count: [ 5, 4 ]  # number of NPUs
+bandwidth: [ 750 ]  # GB/s
+latency: [ 20 ]  # ns
